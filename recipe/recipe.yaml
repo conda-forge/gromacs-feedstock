@@ -29,8 +29,6 @@ build:
     - win
     - mpi == "openmpi" and arm64
     - double == "yes" and cuda_compiler_version != "None"
-    # fails with: /usr/local/cuda/lib64/libcudart_static.a: error adding symbols: file in wrong format
-    - ppc64le and double == "no" and cuda_compiler_version != "None"
 
 requirements:
   ignore_run_exports:
