@@ -63,6 +63,7 @@ requirements:
     - if: cuda_compiler_version != "None"
       then:
         - cuda-version ==${{ cuda_compiler_version }}
+        - ${{ pin_compatible('cuda-version', lower_bound='x') }}
         - cuda-cudart-dev
         - cuda-profiler-api
         - libcufft-dev
@@ -77,7 +78,7 @@ requirements:
       then: ocl-icd
     - if: cuda_compiler_version != "None"
       then:
-        - ${{ pin_compatible('cuda-version', lower_bound='x', upper_bound='x') }}
+        - ${{ pin_compatible('cuda-version', lower_bound='x') }}
         # 12.1 matches GMX_CUDA_MINIMUM_REQUIRED_VERSION in CMakeLists.txt
         - cuda-version >=12.1
         - cuda-cudart
